@@ -1,0 +1,110 @@
+/* ---------- Sweet Treats v5 : dark mode (active when <html data-theme="dark">) ---------- */
+
+[data-theme="dark"] {
+  --choco: #f3e4e4;      /* main text colour */
+  --cream: #181113;      /* page background */
+  --surface: #261b1e;    /* cards */
+  --line: #4a3840;       /* borders */
+  --soft: #3a2a30;       /* picture placeholders, small chips */
+  --soft-2: #2e2227;     /* inset panels */
+  color-scheme: dark;
+}
+
+[data-theme="dark"] body { background: var(--cream); color: var(--choco); }
+
+/* ----- cards and panels ----- */
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .auth-card,
+[data-theme="dark"] .cart-row,
+[data-theme="dark"] .summary-card,
+[data-theme="dark"] .order-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .admin-panel,
+[data-theme="dark"] .pm-card,
+[data-theme="dark"] .cart-panel { background: var(--surface); }
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .cart-row,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .order-card { box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+[data-theme="dark"] .navbar-sweet { background: rgba(24, 17, 19, .88); box-shadow: 0 4px 20px rgba(0, 0, 0, .4); }
+
+/* ----- picture placeholders ----- */
+[data-theme="dark"] .img-wrap,
+[data-theme="dark"] .pm-media,
+[data-theme="dark"] .blob,
+[data-theme="dark"] .thumb-img,
+[data-theme="dark"] .pm-mini-img,
+[data-theme="dark"] .cart-row .thumb,
+[data-theme="dark"] .cart-item .thumb { background: linear-gradient(135deg, #43303a, #3a3326); }
+[data-theme="dark"] .blob, [data-theme="dark"] .thumb-img { border-color: var(--surface); }
+
+/* ----- big coloured sections ----- */
+[data-theme="dark"] .slider {
+  background: linear-gradient(135deg, rgba(70, 30, 50, .92), rgba(58, 46, 26, .92), rgba(24, 56, 50, .92));
+  background-size: 300% 300%;
+}
+[data-theme="dark"] .auth-wrap {
+  background: linear-gradient(135deg, rgba(70, 30, 50, .85), rgba(58, 46, 26, .85), rgba(24, 56, 50, .85));
+  background-size: 300% 300%;
+}
+[data-theme="dark"] .auth-wrap.admin-bg {
+  background: linear-gradient(135deg, rgba(50, 36, 80, .85), rgba(70, 30, 50, .85), rgba(24, 44, 72, .85));
+  background-size: 300% 300%;
+}
+[data-theme="dark"] .jump-icon { opacity: .4; }
+
+/* ----- things that used the text colour as a background ----- */
+[data-theme="dark"] .marquee,
+[data-theme="dark"] .footer { background: #0e090a; }
+[data-theme="dark"] .tag { background: rgba(0, 0, 0, .65); color: #fff; }
+[data-theme="dark"] .rank-badge { background: #0e090a; }
+[data-theme="dark"] .cart-badge { color: #3b2321; }
+[data-theme="dark"] .toast-sweet { background: #f3e4e4; color: #2b1a1d; }
+
+/* ----- buttons, inputs, small controls ----- */
+[data-theme="dark"] .btn-ghost { background: var(--surface); color: var(--choco); border-color: var(--choco); }
+[data-theme="dark"] .btn-ghost:hover { background: var(--choco); color: #231618; }
+[data-theme="dark"] .slider-arrow { background: rgba(38, 27, 30, .92); color: var(--choco); }
+[data-theme="dark"] .slider-arrow:hover { background: var(--pink); color: #fff; }
+[data-theme="dark"] .wish-btn,
+[data-theme="dark"] .pm-close,
+[data-theme="dark"] .pm-wish { background: var(--surface); color: var(--choco); }
+[data-theme="dark"] .pm-wish,
+[data-theme="dark"] .pm-size,
+[data-theme="dark"] .search-box input,
+[data-theme="dark"] .sort-select { border-color: var(--line); }
+[data-theme="dark"] .pm-size { background: var(--surface); color: var(--choco); }
+[data-theme="dark"] .pm-size.active { background: var(--soft); border-color: var(--pink); }
+[data-theme="dark"] .search-box input { background: var(--surface); color: var(--choco); }
+[data-theme="dark"] .search-box input::placeholder { color: #a8939a; }
+[data-theme="dark"] .t-dot { background: var(--surface); border-color: var(--line); }
+[data-theme="dark"] .t-step.done .t-dot { border-color: var(--pink); }
+[data-theme="dark"] .t-step.current .t-dot { background: var(--soft); }
+[data-theme="dark"] .tracker-line { background: var(--line); }
+[data-theme="dark"] .cart-head,
+[data-theme="dark"] .cart-foot,
+[data-theme="dark"] .sum-line.total { border-color: var(--line); }
+[data-theme="dark"] .demo-box { background: rgba(255, 201, 77, .12); border-color: rgba(255, 201, 77, .5); }
+[data-theme="dark"] .quick-view { background: rgba(0, 0, 0, .75); }
+
+/* ----- order status pills ----- */
+[data-theme="dark"] .status-pill { background: #4a2433; color: #ff9bb8; }
+[data-theme="dark"] .status-pill.s1 { background: #1b3447; color: #8fd0ff; }
+[data-theme="dark"] .status-pill.s2 { background: #46391a; color: #ffd47a; }
+[data-theme="dark"] .status-pill.s3 { background: #34284f; color: #c9b0ff; }
+[data-theme="dark"] .status-pill.s4 { background: #17392e; color: #7fe6bd; }
+[data-theme="dark"] .status-pill.s-cancel { background: rgba(229, 72, 77, .22); color: #ff9a9d; }
+[data-theme="dark"] .pay-pill.paid { background: #17392e; color: #7fe6bd; }
+[data-theme="dark"] .pay-pill.due { background: #46391a; color: #ffd47a; }
+[data-theme="dark"] .cancel-banner { background: rgba(229, 72, 77, .12); border-color: rgba(229, 72, 77, .5); color: #ffb3b6; }
+
+/* ----- tables (Bootstrap dark table sits on our panel colour) ----- */
+[data-theme="dark"] .table { --bs-table-bg: transparent; }
+[data-theme="dark"] .row-cancelled { --bs-table-accent-bg: rgba(229, 72, 77, .12); }
+[data-theme="dark"] .text-warning-emphasis { color: #ffd47a !important; }
+
+/* ----- misc ----- */
+[data-theme="dark"] .error-text, [data-theme="dark"] .f-error { color: #ff8aa6; }
+[data-theme="dark"] .nav-link-sweet:hover, [data-theme="dark"] .nav-link-sweet.active { color: #ff8aa6; }
+[data-theme="dark"] ::selection { background: rgba(255, 92, 138, .45); }
+[data-theme="dark"] .cursor-dot span { box-shadow: 0 2px 6px rgba(0, 0, 0, .7); }

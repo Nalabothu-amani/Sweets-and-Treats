@@ -1,0 +1,107 @@
+/* ---------- Sweet Treats v4 : top slider, Buy Now, photo credit ---------- */
+
+/* ===== Most ordered slider ===== */
+.slider { position: relative; padding: 38px 0 26px; overflow: hidden; background: linear-gradient(135deg, rgba(255, 214, 228, .85), rgba(255, 240, 201, .85), rgba(212, 255, 240, .85)); background-size: 300% 300%; animation: gradientShift 14s ease infinite; }
+.slider-progress { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: rgba(74, 44, 42, .1); z-index: 5; }
+.slider-progress div { height: 100%; background: linear-gradient(90deg, var(--pink), var(--yellow)); transition: width .1s linear; }
+
+.slide { min-height: 430px; }
+.rank-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }
+.rank-badge { background: var(--choco); color: var(--yellow); font-weight: 700; font-size: .85rem; padding: 6px 16px; border-radius: 50px; box-shadow: 0 6px 16px rgba(74, 44, 42, .25); }
+.rank-count { font-weight: 600; color: var(--pink-dark); }
+.slide-title { font-size: clamp(2.2rem, 5.5vw, 3.8rem); color: var(--pink); line-height: 1.1; margin: 6px 0; }
+.slide-desc { font-size: 1.05rem; max-width: 480px; opacity: .85; }
+.slide-price { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.slide-price .price { font-size: 2rem; }
+.slide-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.slider-link { border: 0; background: transparent; color: var(--choco); font-weight: 600; margin-top: 16px; padding: 0; opacity: .75; }
+.slider-link:hover { opacity: 1; color: var(--pink); }
+
+/* staggered text entrance (restarts for every new slide) */
+.slide-text > * { opacity: 0; animation: textIn .7s cubic-bezier(.2, .8, .2, 1) forwards; }
+.slide-text > *:nth-child(1) { animation-delay: .05s; }
+.slide-text > *:nth-child(2) { animation-delay: .15s; }
+.slide-text > *:nth-child(3) { animation-delay: .25s; }
+.slide-text > *:nth-child(4) { animation-delay: .35s; }
+.slide-text > *:nth-child(5) { animation-delay: .45s; }
+.slide-text > *:nth-child(6) { animation-delay: .55s; }
+.slide-text > *:nth-child(7) { animation-delay: .65s; }
+@keyframes textIn { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+
+/* Buy Now + ghost buttons */
+.btn-buy { background: linear-gradient(135deg, #ff9a3d, #ff5c3d); color: #fff; border: 0; border-radius: 50px; padding: 14px 30px; font-weight: 700; box-shadow: 0 8px 20px rgba(255, 106, 61, .45); transition: all .25s; position: relative; overflow: hidden; }
+.btn-buy::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg); animation: buyShine 3s infinite; }
+@keyframes buyShine { 0%, 60% { left: -80%; } 100% { left: 140%; } }
+.btn-buy:hover { transform: translateY(-4px) scale(1.04); color: #fff; box-shadow: 0 14px 28px rgba(255, 106, 61, .55); }
+.btn-ghost { background: #fff; color: var(--choco); border: 2px solid var(--choco); border-radius: 50px; padding: 12px 24px; font-weight: 600; transition: all .25s; }
+.btn-ghost:hover { background: var(--choco); color: #fff; transform: translateY(-3px); }
+
+/* image inside a morphing blob frame + Ken Burns zoom */
+.slide-media { display: grid; place-items: center; }
+.blob-wrap { position: relative; width: min(420px, 86vw); aspect-ratio: 1 / 1; margin: 0 auto; }
+.blob { width: 100%; height: 100%; overflow: hidden; background: linear-gradient(135deg, #ffe3ec, #fff3d6); border: 8px solid #fff; box-shadow: 0 24px 50px rgba(74, 44, 42, .28); display: grid; place-items: center; animation: blobIn .9s cubic-bezier(.2, .9, .3, 1.2) both, morph 9s ease-in-out infinite; }
+.blob img { width: 100%; height: 100%; object-fit: cover; animation: kenburns 6s ease-out both; }
+.blob .fallback { font-size: 9rem; animation: floaty 4s ease-in-out infinite; }
+@keyframes morph {
+  0%, 100% { border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%; }
+  33%      { border-radius: 42% 58% 40% 60% / 58% 42% 58% 42%; }
+  66%      { border-radius: 52% 48% 62% 38% / 42% 58% 42% 58%; }
+}
+@keyframes blobIn { from { opacity: 0; transform: scale(.6) rotate(-12deg); } }
+@keyframes kenburns { from { transform: scale(1.18); } to { transform: scale(1); } }
+.float-emoji { position: absolute; font-size: 2.2rem; filter: drop-shadow(0 8px 6px rgba(74, 44, 42, .25)); animation: floaty 3.5s ease-in-out infinite; }
+.float-emoji.e1 { top: -6px; left: -10px; font-size: 3rem; }
+.float-emoji.e2 { top: 14%; right: -14px; animation-delay: .6s; }
+.float-emoji.e3 { bottom: 4px; left: 8%; animation-delay: 1.2s; }
+.slide-offer { top: 4px; right: 4px; width: 76px; height: 76px; font-size: .9rem; }
+.slide-offer b { font-size: 1.4rem; }
+
+/* arrows */
+.slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--choco); font-size: 1.8rem; line-height: 1; box-shadow: 0 6px 16px rgba(74, 44, 42, .22); transition: all .25s; z-index: 4; }
+.slider-arrow:hover { background: var(--pink); color: #fff; transform: translateY(-50%) scale(1.12); }
+.slider-arrow.left { left: -6px; }
+.slider-arrow.right { right: -6px; }
+
+/* thumbnails */
+.slider-thumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; padding: 0 12px; position: relative; z-index: 2; }
+.thumb-btn { border: 0; background: transparent; text-align: center; width: 84px; opacity: .6; transition: all .3s; padding: 0; }
+.thumb-btn:hover { opacity: 1; transform: translateY(-3px); }
+.thumb-btn.active { opacity: 1; transform: translateY(-5px); }
+.thumb-img { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 4px; border-radius: 50%; overflow: hidden; background: #ffe3ec; border: 3px solid #fff; box-shadow: 0 6px 14px rgba(74, 44, 42, .2); transition: border-color .3s; }
+.thumb-btn.active .thumb-img { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 92, 138, .3); }
+.thumb-img img { width: 100%; height: 100%; object-fit: cover; }
+.thumb-img .fallback { font-size: 1.8rem; }
+.thumb-name { display: block; font-size: .68rem; font-weight: 600; line-height: 1.15; color: var(--choco); }
+
+/* stats now sit right below the slider */
+.stats-wrap { margin-top: 28px; }
+
+/* ===== Buy Now on product cards and pop-up ===== */
+.btn-row { display: flex; gap: 8px; }
+.btn-row .add-btn { flex: 1.2; }
+.buy-btn { flex: 1; border: 0; border-radius: 50px; padding: 11px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #ff9a3d, #ff5c3d); box-shadow: 0 6px 14px rgba(255, 106, 61, .35); transition: all .25s; }
+.buy-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 22px rgba(255, 106, 61, .5); }
+.pm-actions { display: flex; gap: 8px; }
+.pm-actions .btn-sweet, .pm-actions .btn-buy { padding: 12px 18px; }
+.photo-credit { opacity: .6; font-size: .72rem; }
+.photo-credit a { color: inherit; }
+
+/* real photos: a soft gradient shows while a picture is loading */
+.img-wrap, .pm-media, .blob, .pm-mini-img, .thumb-img { background-size: 200% 200%; }
+
+@media (max-width: 991px) {
+  .slide { min-height: 0; }
+  .slide-text { text-align: center; }
+  .rank-row, .slide-price, .slide-actions { justify-content: center; }
+  .slide-desc { margin-left: auto; margin-right: auto; }
+  .blob-wrap { width: min(300px, 78vw); margin-bottom: 20px; }
+  .slider-arrow { display: none; }
+}
+@media (max-width: 576px) {
+  .thumb-btn { width: 64px; }
+  .thumb-img { width: 50px; height: 50px; }
+  .thumb-name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob, .blob img, .float-emoji, .btn-buy::after { animation: none; }
+}

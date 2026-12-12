@@ -1,0 +1,63 @@
+/* ---------- Sweet Treats v5 : smaller buttons, custom cursor, theme switch ---------- */
+
+/* ===== smaller Add to Cart / Buy Now buttons ===== */
+.add-btn, .buy-btn { padding: 6px 10px; font-size: .78rem; border-radius: 50px; }
+.add-btn:hover { letter-spacing: 0; }
+.btn-row { gap: 6px; margin-top: 2px; }
+.pm-actions .btn { padding: 8px 14px; font-size: .82rem; }
+.slide-actions .btn { padding: 8px 18px; font-size: .84rem; }
+.slide-actions { gap: 8px; }
+.wish-btn { width: 36px; height: 36px; font-size: 1.1rem; }
+.size-toggle button { padding: 4px 12px; font-size: .8rem; }
+
+/* ===== custom cursor: sweet icons 🍭 -> 🍩 (clickable) -> 🍪 (pressed) ===== */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.has-cursor textarea { cursor: text !important; }
+
+.cursor-icon { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-100px, -100px); will-change: transform; }
+html:not(.has-cursor) .cursor-icon { display: none; }
+.cursor-icon span { position: absolute; left: 0; top: 0; margin: -6px 0 0 -6px; font-size: 28px; line-height: 1; transform-origin: 20% 20%; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35)); transition: transform .2s cubic-bezier(.2, .8, .2, 1), opacity .15s, filter .2s; }
+.cursor-icon .ci-point, .cursor-icon .ci-down { opacity: 0; transform: scale(.4); }
+
+/* pointing at something clickable: donut, bigger and tilted, deeper shadow */
+html.cursor-point .cursor-icon .ci-default { opacity: 0; transform: scale(.4); }
+html.cursor-point .cursor-icon .ci-point { opacity: 1; transform: scale(1.3) rotate(-14deg); filter: drop-shadow(0 8px 9px rgba(224, 58, 108, .5)); }
+/* mouse pressed: cookie */
+html.cursor-down .cursor-icon .ci-default, html.cursor-down .cursor-icon .ci-point { opacity: 0; }
+html.cursor-down .cursor-icon .ci-down { opacity: 1; transform: scale(.9); }
+/* over a typing area the normal text cursor shows instead */
+html.cursor-text .cursor-icon span, html.cursor-hidden .cursor-icon span { opacity: 0 !important; }
+
+/* ===== sun / moon switch ===== */
+.theme-toggle { position: relative; width: 58px; height: 30px; border: 0; padding: 0; border-radius: 50px; background: linear-gradient(135deg, #ffd27a, #ffb3c7); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .15); transition: background .4s; flex-shrink: 0; }
+.theme-toggle.dark { background: linear-gradient(135deg, #2b2350, #0f0a1f); }
+.tt-thumb { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: .85rem; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), background .4s; }
+.theme-toggle.dark .tt-thumb { transform: translateX(28px); background: #26213f; }
+.tt-stars { position: absolute; left: 9px; top: 8px; font-size: .5rem; color: #fff; opacity: 0; letter-spacing: 2px; transition: opacity .4s; }
+.theme-toggle.dark .tt-stars { opacity: .9; }
+
+/* smooth colour fade when the theme changes */
+.theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease !important;
+}
+
+/* ===== v6: bigger menu cards, smaller page, slower offers ticker ===== */
+html { font-size: 14px; }                       /* whole page a little smaller */
+.hero { min-height: 78vh; }
+
+/* "Our Sweet Menu" cards: bigger and easier to see */
+#menu .img-wrap { height: 300px; }
+#menu .img-wrap .fallback { font-size: 8rem; }
+#menu .product-card { border-radius: 28px; }
+#menu .card-body-sweet { padding: 22px 24px 26px; }
+#menu .product-card h5 { font-size: 1.35rem; }
+#menu .desc { font-size: .95rem; min-height: 48px; }
+#menu .price { font-size: 1.8rem; }
+#menu .tag { font-size: .8rem; padding: 5px 14px; }
+#menu .offer-badge { width: 72px; height: 72px; font-size: .9rem; }
+#menu .offer-badge b { font-size: 1.3rem; }
+
+/* top scrolling offers: much slower, pauses when you point at it */
+.marquee span { animation-duration: 75s; }
+.marquee:hover span { animation-play-state: paused; }

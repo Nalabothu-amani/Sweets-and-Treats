@@ -1,5 +1,5 @@
 # Sweet Treats 🍭 (v5)
-
+<!-- Testing Git -->
 Sweet shop web app built with **React JS (Vite), Bootstrap 5, HTML, CSS and JavaScript**.
 
 ## Run the project
